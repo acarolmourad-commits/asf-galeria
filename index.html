@@ -51,7 +51,48 @@
 <script>
   (function () {
     var nav = document.querySelector('#asf-nav > nav');
-    if (nav) nav.classList.add('asf-sat-nav');
+    if (nav) {
+      nav.classList.add('asf-sat-nav');
+      var officialUrls = {
+        "asf-previsao": "https://previsao.asf.surf/",
+        "asf-alerta": "https://alerta.asf.surf/",
+        "asf-praias": "https://praias.asf.surf/",
+        "asf-mapa": "https://mapa.asf.surf/",
+        "asf-goldenhour": "https://goldenhour.asf.surf/",
+        "asf-treino": "https://treino.asf.surf/",
+        "asf-manobras": "https://manobras.asf.surf/",
+        "asf-apnea": "https://apnea.asf.surf/",
+        "asf-respira": "https://respira.asf.surf/",
+        "asf-yoga": "https://yoga.asf.surf/",
+        "asf-volume": "https://volume.asf.surf/",
+        "asf-comunidade": "https://comunidade.asf.surf/",
+        "asf-galeria": "https://galeria.asf.surf/",
+        "asf-carona": "https://carona.asf.surf/",
+        "asf-parceiras": "https://parceiras.asf.surf/",
+        "asf-kids": "https://kids.asf.surf/",
+        "asf-ranking": "https://ranking.asf.surf/",
+        "asf-quiz": "https://quiz.asf.surf/",
+        "asf-historia": "https://historia.asf.surf/",
+        "asf-bemestar": "https://bemestar.asf.surf/",
+        "asf-mental": "https://mental.asf.surf/",
+        "asf-nutricao": "https://nutricao.asf.surf/",
+        "asf-glossario": "https://glossario.asf.surf/",
+        "asf-equipamento": "https://equipamento.asf.surf/",
+        "asf-seguranca": "https://seguranca.asf.surf/",
+        "asf-sos": "https://sos.asf.surf/",
+        "asf-eco": "https://eco.asf.surf/",
+        "asf-mercado": "https://mercado.asf.surf/",
+        "asf-viagens": "https://viagens.asf.surf/",
+        "asf-diario": "https://diario.asf.surf/",
+        "asf-app": "https://asf.surf/",
+        "asf-mare": "https://previsao.asf.surf/",
+        "asf-eventos": "https://asf.surf/calendario/"
+      };
+      nav.querySelectorAll('a[href]').forEach(function (link) {
+        var match = /^https:\/\/acarolmourad-commits\.github\.io\/(asf-[a-z]+)\/$/.exec(link.getAttribute('href') || '');
+        if (match && Object.prototype.hasOwnProperty.call(officialUrls, match[1])) link.setAttribute('href', officialUrls[match[1]]);
+      });
+    }
   })();
 </script>
 <header>
